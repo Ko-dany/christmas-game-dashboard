@@ -1,0 +1,53 @@
+body{overflow:hidden;cursor:none}
+#stage{position:relative;height:100dvh;padding:5vh 6vw 7vh;gap:2vh;justify-content:center;align-items:center;text-align:center;color:white;font-weight:700;font-size:min(2.3vw,4vh);word-break:keep-all;overflow-wrap:anywhere}
+#stage>*{margin:0;max-width:100%}
+#stage h1{font-size:min(6vw,10vh)}
+#stage h2{font-size:1.65em;color:#FFD23F;text-shadow:4px 4px #61321b}
+#stage .panel{padding:2vh 2vw;color:var(--ink);width:100%}
+.ground{height:4vh}
+.pixel{width:12vh;height:12vh;vertical-align:middle}
+.tilegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18vw,1fr));gap:1.4vh;width:100%}
+.tilegrid .panel{display:grid;align-content:center;justify-items:center;gap:.5vh}
+.tilegrid .d{width:2em;height:.35em;border:0}
+#stage .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(18vw,1fr));width:100%;gap:1vh;color:var(--ink)}
+#stage .c{font-size:3.4vh;align-items:center;gap:.5vh;padding:1vh}
+#stage .c b{font-size:1em}
+#stage .c .n{font-size:1.1em}
+#stage .c .rk{font-size:.65em}
+#stage .c .pixel{width:5vh;height:3vh}
+.ok{color:#136837}.bad{color:#a31621}
+.hands{display:grid;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;grid-auto-columns:1fr;width:100%;gap:1.2vh;font-size:min(1.65vw,3vh)}
+#stage .hands .panel{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:1vh 1vw}
+.hands small{display:block;font-size:.75em}
+.playing{display:inline-block;text-align:center;background:white;border:2px solid var(--ink);width:1.8em;line-height:1.2;padding:.22em 0;margin-left:.1em;box-shadow:2px 2px var(--ink)}
+.holdem{font-size:3.1vh;line-height:1.5}
+#stage .tw{width:100%;color:var(--ink);font-size:3vh}
+#stage .t th,#stage .t td{font-size:inherit;padding:.5vh}
+#stage .cash{font-size:1.18em;background:#ffe9a8}
+#stage .tw:has(tr:nth-child(10)){font-size:2.4vh}
+#stage .tw:has(tr:nth-child(10)) :is(td,th){padding:.12vh .3vw;line-height:1.2}
+#stage .tw:has(tr:nth-child(14)){font-size:2.05vh}
+#stage .tw .t{table-layout:fixed}
+#stage .tw td,#stage .tw th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stage .tw .t :is(th,td):last-child{width:18%}
+#stage[data-screen=rules] .panel{white-space:pre-line}
+#stage[data-screen=round] .tilegrid:has(>:nth-child(9)){font-size:2.8vh}
+#stage .tilegrid:has(>:nth-child(9)) .panel{padding:1.2vh .8vw}
+#stage .tilegrid .panel:has(>span:nth-child(6)){font-size:2.7vh}
+#stage .champions{overflow-wrap:anywhere}
+#race{display:grid;grid-template-columns:minmax(0,3.1fr) minmax(0,1fr);gap:2vw;align-items:center}
+#race svg{display:block;width:100%;max-height:61vh;font:700 23px 'Noto Sans KR',sans-serif;fill:var(--ink)}
+#race aside{font-size:clamp(1rem,3vh,3vw)}
+#race aside div{display:flex;gap:.5vw;align-items:center;border-bottom:2px solid var(--line);white-space:nowrap}
+#race aside span:not(.d){overflow:hidden;text-overflow:ellipsis}
+#race aside b{margin-left:auto}
+.podium{width:100%}
+#stage .podium .cards:not(:has(:nth-child(4))){display:flex;align-items:end;justify-content:center}
+#stage .podium .cards:not(:has(:nth-child(4))) .c{flex:0 1 27vw;min-height:22vh;justify-content:center}
+#stage .podium .cards:not(:has(:nth-child(4))) .r1{min-height:42vh;order:2}
+#stage .podium .cards:not(:has(:nth-child(4))) .r2{min-height:32vh;order:1}
+.podium .r3{order:3}
+.champions{font-size:1.75em}
+.reveal .panel,.reveal .c{animation:pop .65s steps(7) both}
+.reveal .r1{animation-delay:.55s}
+@keyframes pop{from{opacity:0;transform:translateY(4vh) scale(.94)}70%{opacity:1;transform:scale(1.03)}to{transform:none}}

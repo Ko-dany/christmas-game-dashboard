@@ -1,0 +1,51 @@
+html{font-size:clamp(14px,1.08vw,17px)}
+.wrap{max-width:88rem;gap:1rem;padding-top:.8rem}
+header h1{font-size:1.6rem}
+.sub{font-size:.95rem}
+.tag{display:none}
+.snowman{bottom:-.5rem}
+#bar{position:sticky;top:0;z-index:4;padding:.65rem;display:grid;gap:.5rem}
+nav,.line{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+#page{display:grid;gap:1rem;padding:1rem;grid-template-columns:minmax(0,1fr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem}
+.card{min-width:0;overflow-wrap:anywhere}
+h2,h3,p{margin:0}
+h2{color:var(--green)}
+button.btn-o,button.btn-p{padding:.35rem .8rem;min-height:2.35rem;font-size:.96rem}
+button:disabled{opacity:.55;cursor:default}
+label{display:inline-flex;flex-direction:column;gap:.2rem;font-weight:700}
+input,select,textarea{font:inherit;color:inherit;padding:.4rem;border:2px solid var(--ink);max-width:100%;background:white}
+textarea{min-height:5rem}
+input[type=color]{width:4rem;height:2.6rem;padding:.15rem}
+input[type=number]{width:6rem}
+input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:var(--green)}
+.pixel{width:1.5em;height:1.5em;vertical-align:middle}
+#status,small{color:#325944;font-size:.88rem}
+#error,.bad{color:#a31621;font-weight:bold}
+#error:empty{display:none}
+.ok{color:var(--green);font-weight:bold}
+.t input{font:inherit;background:white;width:6rem}
+.t td{padding:.5rem}
+.t th{padding:.6rem}
+.t tr:hover{background:var(--cream)}
+summary{cursor:pointer;font-weight:bold}
+.d{vertical-align:middle}
+html{scroll-padding-top:12rem}
+.card-row{padding:.45rem 0;border-top:2px solid var(--line)}
+.card-row label:first-child{flex:1;min-width:12rem}
+#tvstatus{padding:.3rem .6rem;color:white;background:var(--dgreen)}
+#controls{padding-top:.5rem;border-top:2px solid var(--line)}
+#controls button{font-size:.87rem}
+#summary,#review{display:grid;gap:.8rem;min-width:0}
+#chips input[name=color]{padding:0}
+.card .t th{text-align:left}
+.card .t{font-variant-numeric:tabular-nums}
+[data-act=publish],[data-act=settle]{background:var(--red);border-color:#87152a;box-shadow:4px 4px 0 #87152a}
+.card .line button{white-space:normal}
+.card input[data-count]{width:5rem}
+.card .c .n,#page .c .n{font-size:1.1rem}
+@media(max-width:800px),(max-height:600px){
+  #bar{gap:.25rem}
+  #bar button{font-size:.82rem;padding:.3rem .5rem;min-height:2rem}
+  #bar #nav{overflow-x:auto;flex-wrap:nowrap}
+}

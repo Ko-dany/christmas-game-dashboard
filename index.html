@@ -5,68 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Game Scoreboard</title>
 <meta name="description" content="A pixel art scoreboard for Christmas party games. Enter scores for each round to automatically calculate totals and rankings.">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="tree" viewBox="0 0 15 17"><g shape-rendering="crispEdges"><path fill="#2FA84F" d="M6 3h3v1h-3z M5 4h5v1h-5z M4 5h7v1h-7z M5 6h5v1h-5z M4 7h7v1h-7z M3 8h9v1h-9z M2 9h11v1h-11z M4 10h7v1h-7z M3 11h9v1h-9z M2 12h11v1h-11z M1 13h13v1h-13z M0 14h15v1h-15z"/><path fill="#1B6B34" d="M8 3h1v1h-1z M9 4h1v1h-1z M10 5h1v1h-1z M9 6h1v1h-1z M10 7h1v1h-1z M11 8h1v1h-1z M12 9h1v1h-1z M10 10h1v1h-1z M11 11h1v1h-1z M12 12h1v1h-1z M13 13h1v1h-1z M14 14h1v1h-1z"/><path fill="#F4F7FB" d="M6 3h1v1h-1z M5 4h1v1h-1z M4 5h1v1h-1z M2 9h1v1h-1z M1 13h1v1h-1z"/><path fill="#D7263D" d="M6 5h1v1h-1z M5 8h1v1h-1z M4 9h1v1h-1z M5 12h1v1h-1z M3 14h1v1h-1z M7 14h1v1h-1z"/><path fill="#FFD23F" d="M7 0h1v1h-1z M6 1h3v1h-3z M7 2h1v1h-1z M8 7h1v1h-1z M10 9h1v1h-1z M9 12h1v1h-1z M11 14h1v1h-1z"/><path fill="#8B5A2B" d="M6 15h3v2h-3z"/></g></symbol>
-<symbol id="snowman" viewBox="0 0 15 15"><g shape-rendering="crispEdges"><path fill="#F4F7FB" d="M5 4h5v1h-5z M4 5h7v3h-7z M5 8h5v1h-5z M3 10h9v1h-9z M2 11h11v3h-11z M3 14h9v1h-9z"/><path fill="#BFD7FF" d="M10 5h1v3h-1z M12 11h1v3h-1z M11 14h1v1h-1z"/><path fill="#1A1A2E" d="M5 0h5v2h-5z M3 3h9v1h-9z M6 5h1v1h-1z M8 5h1v1h-1z M5 7h1v1h-1z M9 7h1v1h-1z M6 8h3v1h-3z M7 11h1v1h-1z M7 13h1v1h-1z"/><path fill="#D7263D" d="M5 2h5v1h-5z M4 9h7v1h-7z M9 10h2v1h-2z"/><path fill="#F28C28" d="M7 6h2v1h-2z"/><path fill="#8B5A2B" d="M0 10h1v1h-1z M1 11h1v1h-1z M14 10h1v1h-1z M13 11h1v1h-1z"/></g></symbol>
-<symbol id="giftr" viewBox="0 0 10 10"><g shape-rendering="crispEdges"><path fill="#D7263D" d="M0 3h10v2h-10z M1 5h8v5h-8z"/><path fill="#A31621" d="M1 5h8v1h-8z M8 6h1v4h-1z"/><path fill="#FFD23F" d="M3 0h1v1h-1z M6 0h1v1h-1z M3 1h4v1h-4z M4 2h2v1h-2z M4 3h2v7h-2z M1 7h8v1h-8z"/></g></symbol>
-<symbol id="giftg" viewBox="0 0 10 10"><g shape-rendering="crispEdges"><path fill="#2FA84F" d="M0 3h10v2h-10z M1 5h8v5h-8z"/><path fill="#1B6B34" d="M1 5h8v1h-8z M8 6h1v4h-1z"/><path fill="#F4F7FB" d="M3 0h1v1h-1z M6 0h1v1h-1z M3 1h4v1h-4z M4 2h2v1h-2z M4 3h2v7h-2z M1 7h8v1h-8z"/></g></symbol>
-<symbol id="cane" viewBox="0 0 6 14"><g shape-rendering="crispEdges"><path fill="#D7263D" d="M1 0h4v1h-4z M0 1h2v1h-2z M4 1h2v1h-2z M0 4h2v2h-2z M0 8h2v2h-2z M0 12h2v2h-2z"/><path fill="#F4F7FB" d="M0 2h2v2h-2z M4 2h2v1h-2z M0 6h2v2h-2z M0 10h2v2h-2z"/></g></symbol>
-<symbol id="crown" viewBox="0 0 9 4"><path shape-rendering="crispEdges" fill="#F2B800" d="M0 0h1v1h-1z M4 0h1v1h-1z M8 0h1v1h-1z M0 1h2v1h-2z M3 1h3v1h-3z M7 1h2v1h-2z M0 2h9v1h-9z M1 3h7v1h-7z"/></symbol>
-<symbol id="trophy" viewBox="0 0 10 9"><path shape-rendering="crispEdges" fill="#F2B800" d="M2 0h6v1h-6z M2 1h6v3h-6z M3 4h4v1h-4z M0 1h2v1h-2z M0 2h1v1h-1z M1 3h1v1h-1z M8 1h2v1h-2z M9 2h1v1h-1z M8 3h1v1h-1z M4 5h2v2h-2z M2 7h6v1h-6z M1 8h8v1h-8z"/></symbol>
-<symbol id="star" viewBox="0 0 7 7"><path shape-rendering="crispEdges" fill="#F2B800" d="M3 0h1v1h-1z M2 1h3v1h-3z M0 2h7v1h-7z M1 3h5v1h-5z M2 4h3v1h-3z M1 5h2v1h-2z M4 5h2v1h-2z M0 6h2v1h-2z M5 6h2v1h-2z"/></symbol>
-<symbol id="trash" viewBox="0 0 7 8"><path shape-rendering="crispEdges" fill="#5B6B61" d="M2 0h3v1h-3z M0 1h7v1h-7z M1 2h1v5h-1z M3 2h1v5h-1z M5 2h1v5h-1z M1 7h5v1h-5z"/></symbol>
-</defs></svg>
-
 <div class="snow a" aria-hidden="true"></div>
 <div class="snow b" aria-hidden="true"></div>
-<svg class="deco tre" viewBox="0 0 15 17" style="left:.5rem;top:24%;width:4.7rem;height:5.3rem" aria-hidden="true"><use href="#tree" width="15" height="17"/></svg>
-<svg class="deco tre" viewBox="0 0 15 17" style="left:1.9rem;top:48%;width:3.75rem;height:4.25rem" aria-hidden="true"><use href="#tree" width="15" height="17"/></svg>
-<svg class="deco tre" viewBox="0 0 15 17" style="left:.25rem;top:66%;width:5.6rem;height:6.4rem" aria-hidden="true"><use href="#tree" width="15" height="17"/></svg>
-<svg class="deco tre" viewBox="0 0 15 17" style="right:.6rem;top:30%;width:4.7rem;height:5.3rem" aria-hidden="true"><use href="#tree" width="15" height="17"/></svg>
-<svg class="deco tre" viewBox="0 0 15 17" style="right:1.9rem;top:54%;width:3.75rem;height:4.25rem" aria-hidden="true"><use href="#tree" width="15" height="17"/></svg>
-<svg class="deco tre" viewBox="0 0 15 17" style="right:.25rem;top:68%;width:5.6rem;height:6.4rem" aria-hidden="true"><use href="#tree" width="15" height="17"/></svg>
+<svg class="deco tre" viewBox="0 0 15 17" style="left:.5rem;top:24%;width:4.7rem;height:5.3rem" aria-hidden="true"><use href="assets/sprites.svg#tree" width="15" height="17"/></svg>
+<svg class="deco tre" viewBox="0 0 15 17" style="left:1.9rem;top:48%;width:3.75rem;height:4.25rem" aria-hidden="true"><use href="assets/sprites.svg#tree" width="15" height="17"/></svg>
+<svg class="deco tre" viewBox="0 0 15 17" style="left:.25rem;top:66%;width:5.6rem;height:6.4rem" aria-hidden="true"><use href="assets/sprites.svg#tree" width="15" height="17"/></svg>
+<svg class="deco tre" viewBox="0 0 15 17" style="right:.6rem;top:30%;width:4.7rem;height:5.3rem" aria-hidden="true"><use href="assets/sprites.svg#tree" width="15" height="17"/></svg>
+<svg class="deco tre" viewBox="0 0 15 17" style="right:1.9rem;top:54%;width:3.75rem;height:4.25rem" aria-hidden="true"><use href="assets/sprites.svg#tree" width="15" height="17"/></svg>
+<svg class="deco tre" viewBox="0 0 15 17" style="right:.25rem;top:68%;width:5.6rem;height:6.4rem" aria-hidden="true"><use href="assets/sprites.svg#tree" width="15" height="17"/></svg>
 <div class="ground" aria-hidden="true"></div>
-<svg class="deco" viewBox="0 0 10 10" style="left:1.75rem;bottom:2.25rem;width:3.75rem;height:3.75rem" aria-hidden="true"><use href="#giftr" width="10" height="10"/></svg>
-<svg class="deco" viewBox="0 0 10 10" style="left:5.75rem;bottom:1.9rem;width:2.75rem;height:2.75rem" aria-hidden="true"><use href="#giftg" width="10" height="10"/></svg>
-<svg class="deco" viewBox="0 0 6 14" style="right:2.5rem;bottom:1.9rem;width:2.25rem;height:5.25rem" aria-hidden="true"><use href="#cane" width="6" height="14"/></svg>
+<svg class="deco" viewBox="0 0 10 10" style="left:1.75rem;bottom:2.25rem;width:3.75rem;height:3.75rem" aria-hidden="true"><use href="assets/sprites.svg#giftr" width="10" height="10"/></svg>
+<svg class="deco" viewBox="0 0 10 10" style="left:5.75rem;bottom:1.9rem;width:2.75rem;height:2.75rem" aria-hidden="true"><use href="assets/sprites.svg#giftg" width="10" height="10"/></svg>
+<svg class="deco" viewBox="0 0 6 14" style="right:2.5rem;bottom:1.9rem;width:2.25rem;height:5.25rem" aria-hidden="true"><use href="assets/sprites.svg#cane" width="6" height="14"/></svg>
 
 <div class="wrap">
 <header>
 <h1>CHRISTMAS</h1>
 <div class="sub">GAME SCOREBOARD</div>
 <div class="tag"><i></i>Who will earn the highest score?<i></i></div>
-<svg class="snowman" viewBox="0 0 15 15" aria-hidden="true"><use href="#snowman" width="15" height="15"/></svg>
+<svg class="snowman" viewBox="0 0 15 15" aria-hidden="true"><use href="assets/sprites.svg#snowman" width="15" height="15"/></svg>
 </header>
-<main>
-<section class="panel top">
-<div class="card players">
-<h2><svg viewBox="0 0 7 7" width="28" height="28" aria-hidden="true"><use href="#star" width="7" height="7"/></svg>Players</h2>
-<ul class="pl" id="plist"></ul>
-<button class="btn-o" id="addp" type="button">+ Add Player</button>
+<div id="bar" class="panel">
+<nav id="nav"></nav>
+<div id="controls" class="line"></div>
+<div id="status" role="status">Loading party…</div>
+<div id="error" role="alert"></div>
 </div>
-<div class="card scores">
-<h2><svg viewBox="0 0 10 9" width="30" height="27" aria-hidden="true"><use href="#trophy" width="10" height="9"/></svg>Round Scores</h2>
-<div class="tw"><table class="t" id="tbl"><thead></thead><tbody></tbody></table></div>
-<div class="acts">
-<button class="btn-p" id="save" type="button">Save Round</button>
-<button class="btn-o" id="addr" type="button">+ Add Round</button>
-<button class="btn-o" id="delr" type="button">− Remove Last Round</button>
-<button class="btn-o" id="reset" type="button">Reset All Scores</button>
-</div>
-<div class="status" id="status" role="status" aria-live="polite">Scores are saved automatically as you enter them</div>
-</div>
-</section>
-<section class="panel tot" aria-labelledby="th">
-<h2 id="th"><svg viewBox="0 0 10 9" width="30" height="27" aria-hidden="true"><use href="#trophy" width="10" height="9"/></svg>Total Scores</h2>
-<div class="cards" id="cards"></div>
-</section>
-</main>
+<main class="panel" id="page"></main>
 </div>
 
-<script src="js/app.js"></script>
+<script type="module" src="js/admin.js"></script>
 </body>
 </html>
